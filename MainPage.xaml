@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="P8Maui.MainPage"
+             Title="Fiche personne">
+
+	<StackLayout Padding="20" Spacing="15">
+		<Grid RowDefinitions="Auto, Auto, Auto"
+              ColumnDefinitions="120, *"
+              RowSpacing="10"
+              ColumnSpacing="10">
+			<Label Text="Nom :" Grid.Row="0" Grid.Column="0" VerticalOptions="Center" FontAttributes="Bold"/>
+			<Entry Text="{Binding Nom, Mode=TwoWay}"
+                   Grid.Row="0" Grid.Column="1" Placeholder="Entrez le nom"/>
+
+			<Label Text="Âge :" Grid.Row="1" Grid.Column="0" VerticalOptions="Center" FontAttributes="Bold"/>
+			<Entry Text="{Binding Age, Mode=TwoWay}"
+                   Grid.Row="1" Grid.Column="1" Placeholder="Entrez l'âge" Keyboard="Numeric"/>
+
+			<Label Text="Récapitulatif :" Grid.Row="2" Grid.Column="0" VerticalOptions="Center" FontAttributes="Bold"/>
+			<Label Text="{Binding .}"
+                   Grid.Row="2" Grid.Column="1" VerticalOptions="Center"/>
+		</Grid>
+
+		<Button Text="Afficher les infos" Clicked="OnAfficherClicked" HorizontalOptions="Center"/>
+		<Label x:Name="EventMessageLabel" Text="" HorizontalOptions="Center" TextColor="Blue"/>
+	</StackLayout>
+</ContentPage>
